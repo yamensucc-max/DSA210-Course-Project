@@ -1,0 +1,10 @@
+raw_data/
+upload/
+*.xml
+*.gpx
+*.zip
+com.samsung*.csv
+daily_steps.csv
+.venv/
+__pycache__/
+.ipynb_checkpoints/
