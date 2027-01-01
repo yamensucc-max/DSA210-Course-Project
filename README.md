@@ -6,6 +6,8 @@ Do I walk more on weekdays or weekends? Across 118 complete weeks, I averaged **
 
 ![Mean daily steps by weekday and the weekday minus weekend difference for each complete week](figures/weekly.png)
 
+[Download the interactive dashboard](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/dashboard.html) and open it in a browser. Select a forecast method and compare errors above and below 10,000 steps. Both charts are also shown on this page.
+
 ## How consistent was the difference?
 
 In **66 of 118 weeks** (56%), I walked more per day on weekdays. Monday had the highest average (7,933) and Sunday the lowest (6,743). A few weeks with large differences in either direction help explain why the overall average can be misleading.
@@ -16,14 +18,21 @@ I compared the five weekday counts with the two weekend counts within each Monda
 
 I used yesterday's total, the count seven days earlier, the previous seven days' mean and the target day's weekend indicator. The model trained once on 656 eligible days. I reserved the last 168 for testing in chronological order. Each forecast used the actual history available before that day. Rows with missing inputs were skipped.
 
-| One-day forecast | Mean absolute error in steps |
-|---|---:|
-| Linear regression | 3,465 |
-| Previous seven days' mean | 3,580 |
-| Training median | 3,962 |
-| Previous day's count | 4,469 |
+| One-day forecast | MAE (steps) | RMSE (steps) |
+|---|---:|---:|
+| Linear regression | 3,465 | 4,314 |
+| Previous seven days’ mean | 3,580 | 4,353 |
+| Random forest | 3,638 | 4,549 |
+| Training median | 3,962 | 5,232 |
+| Previous day | 4,469 | 5,598 |
 
-Regression reduced the average absolute error by **115 steps (3.2%)** compared with the rolling mean. Even the best forecast missed by thousands of steps on average. A weekly routine alone gives limited guidance for any particular day.
+MAE measures the average absolute miss. RMSE gives larger errors more weight. Linear regression beat the rolling mean by 115 steps in MAE (3.2%). I added a random forest with 300 trees and at least 10 training examples per leaf as an exploratory comparison after seeing the original results. All methods use the same test days.
+
+![Recorded steps compared with the linear forecast on the test days](figures/forecast.png)
+
+### Where did the best model struggle?
+
+On the 60 test days with at least 10,000 recorded steps, regression predicted fewer than 10,000 on **44 days**. Its average absolute error reached 5,292 steps on those 60 days, compared with 2,450 on the other 108 days. The rolling mean did better on those active days (4,389 steps of error). I defined these groups using actual outcomes after forecasting, so I could not have used this result to choose a model in advance.
 
 ## How I prepared the data
 
@@ -42,7 +51,7 @@ python -m pip install -r requirements.txt
 python analysis.py
 ```
 
-The script prints the summary, uncertainty intervals and forecast errors, then recreates the figure. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
+The script prints the summary, uncertainty intervals and forecast errors, then rebuilds both figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
 
 ## Next question
 
