@@ -91,7 +91,9 @@ ax.set_title('One-day forecasts over the last 168 eligible days',loc='left',weig
 ax.legend(frameon=False,ncol=3,loc='upper left')
 ax.grid(axis='y',alpha=.2)
 fig.savefig(root/'figures'/'forecast.png',dpi=150)
-payload = dict(steps=json.loads(s.to_json(orient='values')), start=int(test.index[0]),
+from travel import compare
+groups, _ = compare(s)
+payload = dict(trips={name: [int(day) for day in days.index] for name,days in groups.items()}, steps=json.loads(s.to_json(orient='values')), start=int(test.index[0]),
                forecasts={k:np.asarray(v).round(4).tolist() for k,v in predictions.items()})
 template = root/'dashboard.template.html'
 if template.exists():

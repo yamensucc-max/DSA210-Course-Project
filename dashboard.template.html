@@ -4,6 +4,8 @@
 </style><main><header><small>DSA210 &nbsp; / &nbsp; PERSONAL DATA ANALYSIS</small><h1>Every Step Tells a Story</h1>How predictable is my walking routine?</header>
 <section><div class="row"><h2>My daily steps</h2><select id="period" aria-label="Observation period"><option value="0">All days</option><option value="365">Last 365 days</option><option value="90">Last 90 days</option></select></div>
 <div class="row" id="stats"></div><p>Daily totals in blue · Seven-day moving average in green</p><canvas id="walk" aria-label="Daily recorded steps and moving average"></canvas><input type="range" id="day" aria-label="Inspect observation day"><output id="read"></output><p>Move the slider or touch the chart to inspect a day. Four potentially incomplete days are blank. Day numbers follow the original calendar.</p></section>
+<section><div class="row"><h2>My walking routine abroad</h2><select id="trip" aria-label="Compare travel periods"><option>London</option><option>US exchange</option><option>Other 2026 days</option></select></div>
+<div class="row" id="travelStats"></div><div id="bars"></div><p id="contrast"></p><p>Four travel days and incomplete records are excluded. Other 2026 days may include unreported trips. The US period spans a phone change.</p></section>
 <section><div class="row"><h2>How close was the forecast?</h2><select id="model" aria-label="Forecast method"></select></div>
 <p>Last 168 test days · Recorded steps in blue · <span class="key">Forecast in orange</span></p>
 <canvas id="forecast" aria-label="Recorded steps and forecast"></canvas><input type="range" id="trial" aria-label="Inspect test day"><output id="detail"></output>
@@ -31,6 +33,11 @@ function plot(id,start,values,second,color,selector,output){
  c.onpointerdown=e=>{r.value=start+Math.round((e.offsetX-42)/(w-53)*(n-1));render()};
 }
 function render(){
+ const trip=$('trip').value, days=data.trips[trip], values=days.map(d=>s[d-1]);
+ const means=[false,true].map(w=>avg(days.filter(d=>((d-1)%7>=5)===w).map(d=>s[d-1])));
+ $('travelStats').innerHTML=cards([[days.length,'Days'],[avg(values),'Daily mean'],[values.filter(x=>x>=10000).length,'10k+ days']]);
+ $('bars').innerHTML=means.map((m,i)=>'<div style="margin:10px 0">'+(i?'Weekend':'Weekday')+' · '+fmt(m)+'<div style="background:#eff3f4;border-radius:4px"><div style="height:14px;border-radius:4px;background:'+(i?'#bd542a':'#087d77')+';width:'+m/160+'%"></div></div></div>').join('');
+ $('contrast').textContent=(means[0]>means[1]?'Weekdays':'Weekends')+' averaged '+fmt(Math.abs(means[0]-means[1]))+' more steps per day.';
  let v=s.slice(-Number($('period').value)),a=v.filter(x=>x!==null),start=s.length-v.length+1;
  $('stats').innerHTML=cards([[a.length,'Recorded days'],[avg(a),'Daily mean'],[a.filter(x=>x>=10000).length,'10k+ days']]);
  plot('walk',start,v,smooth.slice(start-1),'#00917b','day','read');

@@ -6,7 +6,28 @@ Do I walk more on weekdays or weekends? Across 118 complete weeks, I averaged **
 
 ![Mean daily steps by weekday and the weekday minus weekend difference for each complete week](figures/weekly.png)
 
-[Download the interactive dashboard](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/dashboard.html) and open it in a browser. Select a forecast method and compare errors above and below 10,000 steps. Both charts are also shown on this page.
+[Download the interactive dashboard](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/dashboard.html) and open it in a browser. Select a forecast method and compare errors above and below 10,000 steps. The charts below show the main results.
+
+## Did the pattern change when I travelled?
+
+**Yes, during my US exchange the weekday pattern reversed.** I averaged 1,076 more steps per day on weekends there. On other 2026 days outside my two reported trips, weekdays led by 1,458 steps. London had the highest daily average, and I reached 10,000 steps on 22 of 27 days.
+
+![Daily step distributions and averages for the US, London and remaining 2026 days](figures/travel.png)
+
+| Period | Days | Daily mean | Median | Weekday mean | Weekend mean | 10k+ days |
+|---|---:|---:|---:|---:|---:|---:|
+| Other 2026 days | 202 | 7,381 | 6,725.5 | 7,793 | 6,335 | 53 |
+| US exchange | 113 | 9,520 | 9,204 | 9,206 | 10,282 | 46 |
+| London | 27 | 14,030 | 14,112 | 14,615 | 12,360 | 22 |
+
+I used my own travel dates, excluded all four arrival and departure days and kept the original exclusions for the phone switch and incomplete records. The remaining 2026 days may include unreported travel. This table includes partial weeks, while the full study below compares complete weeks only.
+
+### Could switching phones explain the difference?
+
+- **US.** For the 66 exchange days before my phone switch, I compared each day with the same weekday 52 weeks earlier. Both periods used Samsung. I averaged 8,720 versus 6,061 steps, a difference of 2,659. The higher count was already visible before I switched phones.
+- **London.** For each day, I averaged its two matching weekdays four weeks earlier and later. All used the iPhone. London averaged 14,030 versus 6,708 for those nearby comparison days. London exceeded that reference on 25 of 27 days.
+
+These checks reduce differences in device and weekday mix. Travel plans, weather and class schedules could still explain part of the gap. A single trip cannot establish a general effect of a country.
 
 ## How consistent was the difference?
 
@@ -48,11 +69,8 @@ From the repository root, run the following with Python 3.11 or 3.12.
 
 ```bash
 python -m pip install -r requirements.txt
+python travel.py
 python analysis.py
 ```
 
-The script prints the summary, uncertainty intervals and forecast errors, then rebuilds both figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
-
-## Next question
-
-Did the weekday pattern change during my exchange semester? I plan to verify the travel dates before defining the comparison periods and check whether the result holds within each device period.
+The travel script recreates the trip comparison and figure. The main script prints the summary, uncertainty intervals and forecast errors, then rebuilds both figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
