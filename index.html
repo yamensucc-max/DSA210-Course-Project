@@ -11,12 +11,56 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 @media(max-width:850px){.hero,.split,.period{grid-template-columns:1fr;gap:24px}.hero{padding:42px 0}.hero figure{max-width:590px;margin:auto;width:100%}.hero h1{font-size:clamp(58px,12vw,90px)}.stats{grid-template-columns:1fr 1fr;gap:28px}section{padding:55px 0}.lead{font-size:17px}nav div{gap:16px}.tabs button{font-size:14px;padding:9px 13px}.weekly{gap:3px;font-size:11px}.row{gap:12px}.wrap{width:90%}.panel{padding:17px}.dark .weekly{font-size:11px}.caption{font-size:12px}h3{font-size:28px}.game{margin:0}.hero .go{margin-bottom:8px}}
 @media(max-width:520px){nav{gap:14px;padding:18px 0}nav div{width:100%;justify-content:space-between;font-size:13px}.small,small{font-size:11px}.weekly,.dark .weekly{font-size:10px}.stats{padding-bottom:28px}table{font-size:13px}.period .num{font-size:54px}.tabs{gap:4px}.tabs button{padding:9px 10px}.guessrow .go{padding:11px 14px}.dark output{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.duel{margin:32px 0 0}.duel .num{display:block;margin:.25em 0}.duelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modelcard{padding:22px;border-radius:14px;background:#edf0ec}.modelcard:last-child{background:#dcefdc}.duel .tabs{margin:22px 0}.duel .tabs button{font-size:14px}.duel .small{letter-spacing:.025em}.duel h3{line-height:1.13}.duel svg{margin:10px 0}.duel .note{margin-bottom:18px}.duel .key{margin:18px 0 5px}.modelcard .fine{display:block}#resultV2{font-size:19px;font-weight:bold}.duel .caption{margin-bottom:15px}@media(max-width:530px){.modelcard{padding:13px}.duelgrid{gap:8px}.modelcard .fine{font-size:12px}.modelcard .num{font-size:34px}.duel .tabs button{padding:7px 10px;font-size:13px}}</style></head>
-<body id="home"><header class="dark"><div class="wrap"><nav><a class="mark" href="#home"><i></i>Yaman Kanjo</a><div><a href="#trips">Travel</a><a href="#patterns">Patterns</a><a href="#play">Play</a><a href="#models">V1 vs V2</a><a href="#methods">Methods</a></div></nav>
-<div class="hero"><div><div class="small eyebrow">DSA210 &nbsp; / &nbsp; Sabancı University</div><h1>Every step<br>tells <em>a story.</em></h1><p class="lead">I averaged 14,030 steps a day in London, 9,520 during my US exchange and 7,381 on other days in 2026. What changed when I travelled?</p><a class="go" href="#trips">Explore the data <span>↓</span></a></div>
-<figure><svg id="ridge" viewBox="0 0 590 430" role="img" aria-label="Thirty rows of daily step counts. Taller peaks mean more steps."></svg><figcaption class="caption">Each row traces 28 days, from 2024 at the top to 2026 at the bottom. Highlighted rows overlap my US exchange (light green) and London visit (orange).</figcaption></figure></div>
+.duel{margin:32px 0 0}.duel .num{display:block;margin:.25em 0}.duelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modelcard{padding:22px;border-radius:14px;background:#edf0ec}.modelcard:last-child{background:#dcefdc}.duel .tabs{margin:22px 0}.duel .tabs button{font-size:14px}.duel .small{letter-spacing:.025em}.duel h3{line-height:1.13}.duel svg{margin:10px 0}.duel .note{margin-bottom:18px}.duel .key{margin:18px 0 5px}.modelcard .fine{display:block}#resultV2{font-size:19px;font-weight:bold}.duel .caption{margin-bottom:15px}@media(max-width:530px){.modelcard{padding:13px}.duelgrid{gap:8px}.modelcard .fine{font-size:12px}.modelcard .num{font-size:34px}.duel .tabs button{padding:7px 10px;font-size:13px}}:root{--ink:#141612;--paper:#f3f4ed;--dim:#51564b;--line:#d6d8cc;--mint:#dcff38;--accent:#ff6934;--rust:#a63a11;--green:#35703a}
+.dark{background:#101210;color:#fafbf3}header.dark{background:radial-gradient(ellipse at 73% 46%,#272e1b,transparent 43%),#101210}
+nav{font-weight:bold}.mark i{--accent:var(--mint)}nav a:hover,.actions a:last-child:hover{color:var(--mint);text-decoration:none}
+h1,h2,h3,.num,output{font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.065em}
+h1{font-size:min(7.55vw,99px);line-height:.86;text-transform:uppercase;transform:skew(-7deg) scaleX(.94);transform-origin:left bottom;-webkit-text-stroke:.022em;white-space:nowrap;margin:32px 0 25px}
+em{font-weight:inherit;color:var(--mint)}h1 em{font-style:normal}h2{line-height:.97;font-size:clamp(42px,5vw,74px);text-wrap:balance}h3{letter-spacing:-.045em}
+.hero{padding:55px 0;grid-template-columns:46% 52%}.dark p,.dark .caption,.stats small{color:#c4c9bc}.hero .lead{max-width:435px;font-size:18px}
+.actions{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:bold;flex-wrap:wrap;margin-top:26px}.go{background:var(--mint);color:#101210;border-radius:7px}.go:hover{background:#efffa6}
+.hero figure{position:relative;background:radial-gradient(#adb28228 .8px,transparent 1px) 0 0 / 15px 15px}
+.hero figure .small{color:#ced0bd}.hero figure .small:before{content:'+';color:var(--mint);font-size:20px}.hero figure .small span:first-child{margin-right:auto}
+#shoe{filter:drop-shadow(3px 24px 16px #0009);transform:scale(1.09);pointer-events:none}
+figcaption{position:relative;border-top:1px solid #ffffff38;padding:15px 0 6px;margin-top:10px}figcaption small{color:#cdd3c1}
+#shoeValue{font-size:26px;font-weight:800;color:var(--mint);letter-spacing:-.045em}figure button,.archive button{border-color:#64675d;font-size:14px}
+.stats div:first-child .num,.dark output{color:var(--mint)}.stats .num{font-size:clamp(34px,4.3vw,60px)}
+.archive.dark,.dark .panel{background:#1a1d18}.archive section{padding:45px 0}.dark .panel{border-color:#404537}
+#map{margin:30px 0;display:grid;grid-template-columns:41fr 41fr 39fr;gap:2px}
+#map>div{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:2px}
+#map button{border-radius:1px;padding:0;border:0;aspect-ratio:1;width:100%;min-width:0}
+#map button:is(:hover,[aria-pressed=true]){outline:2px solid white;transform:scale(1.35);background:#ff6131!important;z-index:1}
+#readDay{font-weight:bold}.dark input{accent-color:var(--mint)}.dark .weekly div i,.dark .weekly div:last-child i{background:var(--mint)}
+#round{color:var(--mint)}.panel{background:white;box-shadow:0 8px 24px #191b1408;border-radius:14px}
+.modelcard{background:#f0f1e9}.modelcard:last-child{background:#ebff99}.note{background:#e8ebdd}.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:23px;height:10px;background:repeating-linear-gradient(110deg,currentColor 0 3px,transparent 3px 6px)}
+#progress{display:flex;gap:6px;margin:12px 0 26px}#progress i{height:4px;background:#404537;flex:1}#progress i.on{background:var(--mint)}
+@media(prefers-reduced-motion:no-preference){#shoe{animation:enter .85s ease-out} @keyframes enter{from{opacity:0;transform:translateY(18px) rotate(-5deg)}}.weekly i,.scale i{transition:width .4s}button,.go{transition:background .2s,transform .2s}.go:hover{transform:translateY(-2px)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:32px 0;gap:40px}.hero h1{font-size:min(14.8vw,98px);margin:22px 0}.hero figure{max-width:570px}.hero .lead{font-size:16px}.archive .tabs{margin:0 0 10px}#map{grid-template-columns:1fr;gap:10px}#map>div:last-child{margin-right:4.88%}.stats .num{font-size:6.9vw}.stats small{font-size:12px}.actions{font-size:14px;gap:15px}.actions .go{padding:13px 15px}nav div{gap:11px;flex-wrap:wrap}.archive .tabs button{font-size:13px}.hero figure .row{gap:8px}figcaption button{padding:8px 11px}.hero figure .small,figcaption small{font-size:12px;letter-spacing:.01em}.hero figure .caption{font-size:13px}.dark .game .weekly{font-size:clamp(9px,2.6vw,12px)}}
+h1{letter-spacing:-.045em;transform:skew(-7deg) scaleX(.89);word-spacing:.04em}@media(max-width:850px){.hero h1{font-size:min(14.3vw,98px)}}
+</style></head>
+<body id="home"><header class="dark"><div class="wrap">
+<nav><a class="mark" href="#home"><i></i>YAMAN KANJO</a><div><a href="#log">Archive</a><a href="#trips">Travel</a><a href="#patterns">Patterns</a><a href="#play">Play</a><a href="#models">V1 vs V2</a><a href="#methods">Methods</a></div></nav>
+<div class="hero"><div><div class="small eyebrow">DSA210 &nbsp; / &nbsp; Sabancı University</div>
+<h1>Every step<br>tells a<br><em>story.</em></h1>
+<p class="lead">I walked 6 million steps across 838 days. In London, my daily average nearly doubled. How much did my routine change when I left home?</p>
+<div class="actions"><a class="go" href="#log">Explore the data ↓</a><a href="#play">Beat the model ↗</a></div></div>
+<figure><div class="row small"><span>FIG. 01 &nbsp; / &nbsp; DAILY STEPS</span><span>2024 — 2026</span></div>
+<svg id="shoe" viewBox="0 0 800 540" role="img" aria-label="Running shoe with one dot per recorded day in the sole. Brighter dots represent higher step counts."></svg>
+<figcaption class="row"><div><small id="shoeLabel"></small><div id="shoeValue"></div></div><button id="shuffle">Shuffle day ⤨</button></figcaption>
+<div class="caption">One dot per day, from toe to heel. Brighter dots mean more steps.</div></figure></div>
 <div class="stats" id="stats"></div></div></header>
 <main>
+<div class="archive dark"><section class="wrap" id="log">
+<div class="small eyebrow">00 &nbsp; / &nbsp; Activity archive</div>
+<div class="row"><h2>Find a day.</h2><div class="tabs"><button id="peak">Personal best</button><button id="londonDay">London peak</button><button id="usDay">US peak</button></div></div>
+<div class="caption">Each column runs Monday to Sunday. Tap a square or slide through the record. Four outlined squares mark excluded days.</div>
+<div id="map"></div>
+<div class="row"><div id="readDay" aria-live="polite"></div><div class="key" id="levels"></div></div>
+<input type="range" id="daySlide" min="1" max="842" aria-label="Day of record">
+<a class="caption" href="#home">Locate this day on the shoe ↑</a>
+</section></div>
+
 <section class="wrap" id="trips"><div class="small eyebrow">01 &nbsp; / &nbsp; Travel</div><h2>My weekend routine flipped in the US.</h2><p class="lead">I usually walked more on weekdays. During my exchange I averaged 1,076 extra steps a day on weekends. Select a period to see how the week changed.</p>
 <div class="tabs" id="choose" aria-label="Travel periods"></div>
 <div class="panel period"><div><div class="small" id="periodName"></div><div id="weekbars" class="weekly"></div><div class="key"><span><i class="dot"></i>Weekday</span><span><i class="dot orange"></i>Weekend</span></div></div>
@@ -30,7 +74,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <details class="details"><summary>Why two clusters?</summary><p>I standardized both features and tried two through six groups. The mean silhouette scores were 0.450, 0.362, 0.362, 0.348 and 0.354. Two groups gave the clearest separation. These are relative descriptions of my own history. Fourteen recorded days lacked a full preceding week.</p></details>
 </section>
 <div class="dark"><section id="play" class="wrap"><div class="split game"><div><div class="small eyebrow">03 &nbsp; / &nbsp; Five rounds</div><h2>Can you beat <em>the model?</em></h2><p class="lead">Here are seven real days from my record. Guess the next day's total before I reveal both forecasts.</p><p>You, V1 and V2 get the same five target days. V2 also uses my planned travel and longer history. The smaller average absolute error wins.</p><div id="scores" aria-live="polite"></div></div>
-<div class="panel"><div class="row"><small id="round"></small><span class="caption">Previous 7 days</span></div><div class="weekly" id="history"></div><div class="caption" id="clue"></div>
+<div class="panel"><div class="row"><small id="round"></small><span class="caption">Previous 7 days</span></div><div id="progress"></div><div class="weekly" id="history"></div><div class="caption" id="clue"></div>
 <div class="tag" id="question"></div><input type="range" min="0" max="25000" step="50" id="guess" value="7500" aria-label="Predicted steps">
 <div class="row guessrow"><output id="count" for="guess"></output><button class="go" id="submit">Reveal result</button></div><p id="answer" aria-live="polite"></p></div></div></section></div>
 <section class="wrap" id="models"><div class="small eyebrow">04 &nbsp; / &nbsp; Forecasts</div><h2>Did a richer model help?</h2>
@@ -67,16 +111,92 @@ const $=id=>document.getElementById(id),fmt=v=>Math.round(v).toLocaleString('en-
 function line(x,y,u,v,c='#d8dfda'){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'"/>'}
 function label(x,y,t,anchor='start'){return '<text x="'+x+'" y="'+y+'" font-size="13" fill="#50625e" text-anchor="'+anchor+'">'+t+'</text>'}
 function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-function drawRidge(){
- let html='';
- for(let i=0;i<30;i++){
- let y=90+i*11.1,x=14+i*2,pts=s.slice(1+i*28,29+i*28).map((v,j)=>[x+18.3*j,v===null?null:y-v/252]);
- let color=i===25?'#ff814d':i===19?'#d1f6ac':'#84ccad',a=pts.map(([u,v],j)=>v===null?'':((!j||pts[j-1][1]===null)?'M':'L')+u+' '+v).join(' ');
- html+=pts.some(p=>p[1]===null)?'<path d="'+a+'" fill="none" stroke="'+color+'" stroke-width="1.55"/>':'<path d="'+a+' L'+(x+494.1)+' '+y+' L'+x+' '+y+' Z" fill="'+(i===25?'#da612f':i===19?'#52795b':'#0b302b')+'"/><path d="'+a+'" stroke="'+color+'" fill="none" stroke-width="1.55" stroke-linejoin="round"/>';
+// A side-on mesh with one data point per recorded day across the midsole.
+function sneaker(){
+ const lime='#dcff38', white='#f7f9eb',black='#101211';
+ let seed=209,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const path=(d,c,w=1,fill='none',etc='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" '+etc+'/>';
+ const curve=pts=>'M'+pts.map(a=>a.map(v=>v.toFixed(1)).join(',')).join(' L');
+ let ink='<defs><linearGradient id="rubber" x2="0.1" y2="1"><stop stop-color="#f2ff8d"/><stop offset=".46" stop-color="#c8f510"/><stop offset="1" stop-color="#758c11"/></linearGradient><linearGradient id="upper" x2="0.3" y2="1"><stop stop-color="#484e48"/><stop offset=".45" stop-color="#252923"/><stop offset="1" stop-color="#090a09"/></linearGradient></defs>';
+ ink+='<g transform="rotate(-18 400 285)">';
+ const edge='M61 337Q66 303 115 291L258 260Q305 247 350 220L443 150Q449 140 467 145L484 178Q500 190 532 206Q562 220 598 191L644 152Q661 136 674 163L705 266Q723 303 719 350L400 349L135 372Z';
+ ink+='<defs><clipPath id="knit"><path d="'+edge+'"/></clipPath></defs>';
+ ink+=path('M640 166Q673 89 698 126L680 186','#828677',5,black)+path('M657 168L688 127',lime,4);
+ ink+=path('M372 232L416 127Q417 119 432 122L467 141L500 197','#94998a',2,'#272b27')+path('M417 136L447 146L415 203L394 201Z',lime,1,lime);
+ ink+=path(edge,'#c2c9b3',2,'url(#upper)');
+ ink+='<g clip-path="url(#knit)">';
+ for(let i=0;i<115;i++){
+ let x=i*6.2+15;
+ ink+=path('M'+x+' 140 q-25 62 2 113 t-30 135',i%4?'#717766':'#bcc1ac',i%4?.65:1,'none','opacity=".53"');
  }
- $('ridge').innerHTML=html
+ for(let i=0;i<66;i++){
+ let y=144+i*4;
+ ink+=path('M36 '+(y+107)+' Q192 '+(y+103)+' 351 '+(y+17)+' T714 '+y,'#a6ae93',.95,'none','stroke-dasharray="1.8 3" opacity=".65"');
+ }
+ for(let i=0;i<1400;i++){
+  const x=50+rand()*672,y=147+rand()*216;
+  ink+=dot(x.toFixed(1),y.toFixed(1),(rand()*1.15).toFixed(1),i%10?'#ced7bb88':lime);
+ }
+ ink+=path('M58 319 Q92 295 186 286 Q115 312 126 351 L65 360Z','#717766',1,'#161916');
+ for(let i=0;i<10;i++)ink+=path('M'+(64+i*5)+' 346q-8-23 26-47','#545a50',2);
+ ink+=path('M270 344L385 216L477 173Q531 231 600 197L666 145L690 203Q638 199 597 230Q545 256 484 218L450 204L356 274Z','#898e7b',1.3,'#141713');
+ ink+=path('M540 308Q600 273 661 184L701 208L722 331Z','#7d8471',2,'#161915');
+ for(let i=0;i<13;i++)ink+=path('M'+(564+i*11)+' 317q37-42 112-127','#797f6d',1.1);
+ ink+=path('M540 317 Q639 237 716 237L741 283Z',lime,1,lime);
+ for(let j=0;j<3;j++){
+  let x=360+42*j;
+  ink+=path('M'+(x-65)+' 337Q'+(x+65)+' 271 '+(x+69)+' 207L'+(x+82)+' 215Q'+(x+80)+' 289 '+(x-15)+' 332Z','#737963',1.4,'#121510');
+ }
+ ink+=path('M112 368Q316 338 484 304T727 261','#d9eb96',2);
+ ink+='</g>';
+ ink+=path('M303 254Q388 206 450 151L478 184Q424 240 329 275Z','#656b5d',2,'#151716');
+ for(let i=0;i<7;i++){
+ let x=332+i*21,y=260-i*11-i*i*.38;
+ ink+=dot(x,y,7,'#656c5b')+dot(x,y,5,black);
+ let d='M'+x+' '+y+'q-6-35 -38-19';
+ ink+=path(d,'#111',11)+path(d,'#dbdfce',7)+path(d,'#898f7e',2,'none','stroke-dasharray="2 3"');
+ }
+ const sole='M49 327 C142 362 298 311 410 298 S592 263 718 268Q747 270 740 303L730 351 Q702 375 627 369 C547 362 479 348 405 370 Q307 400 190 394Q60 386 49 327Z';
+ ink+=path('M62 346Q81 405 226 405C342 404 362 378 438 371L491 356L562 364Q717 403 730 351Z','#9fa68d',2,'#141613');
+ ink+=path('M80 365Q201 437 432 366M554 365Q688 395 722 359','#666c5f',9,'none','stroke-dasharray="11 6"');
+ ink+=path(sole,'#e3ff68',1.5,'url(#rubber)');
+ ink+=path('M65 339 Q163 378 349 325 T728 281 M111 372 Q190 407 397 358 T732 330','#7d941a',1.6);
+ ink+=path('M119 357C261 389 429 287 730 285L724 332Q592 323 447 343T119 369Z','#899d22',1.4,'#1c2411');
+ const recorded=s.map((v,i)=>[v,i]).filter(([v])=>v!==null);
+ const spot=(i,n)=>{let j=Math.floor(i/7),k=i%7,t=j/119,x=140+578*t,y=362-73*(1-Math.cos(t*Math.PI))/2+12*Math.sin(t*6.283);return [x,y+k*(1.2+4.6*Math.min(1,t*2.4))]};
+ const colors=['#65742c','#95ad39','#cbea4a','#f6ffba'];
+ recorded.forEach(([v],i)=>{let [x,y]=spot(i);ink+=dot(x.toFixed(1),y.toFixed(1),(.55+Math.min(1,i/245)*(v>10000?1.52:1.07)).toFixed(2),colors[v<4000?0:v<7000?1:v<10000?2:3])});
+ ink+='<circle id="locator" cx="0" cy="0" r="7" fill="#fc6332" stroke="white" stroke-width="2"/></g>';
+ $('shoe').innerHTML=ink;
+ return day=>{let i=recorded.findIndex(p=>p[1]===day-1);$('locator').setAttribute('transform',i<0?'translate(-100 -100)':'translate('+spot(i).join(' ')+')')}
 }
-drawRidge();
+const locate=sneaker(),palette=['#455239','#718832','#adc82c','#dcff38','#fbffd6'];
+const tint=v=>palette[+(v>=4000)+(v>=7000)+(v>=10000)+(v>=15000)];
+function stamp(d){
+ const period=Object.keys(data.trips).find(t=>data.trips[t].includes(d));
+ return 'Day '+d+' · '+days[dow(d)]+(period?' · '+period:'')
+}
+$('levels').innerHTML=['<4k','4k+','7k+','10k+','15k+'].map((v,i)=>'<span><i class="dot" style="background:'+palette[i]+'"></i>'+v+'</span>').join('');
+$('map').innerHTML=[0,287,574].map(from=>'<div>'+s.slice(from,from+287).map((v,i)=>{
+ const d=from+i+1,desc=stamp(d)+' · '+(v===null?'Excluded':fmt(v)+' steps');
+ return '<button type="button" tabindex="-1" aria-label="'+desc+'" title="'+desc+'" id="sq'+d+'" data-day="'+d+'" style="'+(v===null?'border:1px solid #899080':'background:'+tint(v))+'"></button>'
+}).join('')+'</div>').join('');
+let chosen=0;
+function showDay(d){
+ if(chosen)$('sq'+chosen).setAttribute('aria-pressed','false');
+ chosen=d;$('sq'+d).setAttribute('aria-pressed','true');locate(d);
+ const v=s[d-1],label=stamp(d),value=v===null?'Excluded':fmt(v)+' steps';
+ $('shoeLabel').textContent=label;$('shoeValue').textContent=value;
+ $('readDay').textContent=label+'  /  '+value;$('daySlide').value=d;
+}
+$('map').onclick=e=>{if(e.target.dataset.day)showDay(+e.target.dataset.day)};
+$('daySlide').oninput=()=>showDay(+$('daySlide').value);
+$('shuffle').onclick=()=>{let d;do{d=1+Math.floor(Math.random()*s.length)}while(s[d-1]===null||d===chosen);showDay(d)};
+$('peak').onclick=()=>showDay(1+s.indexOf(Math.max(...valid)));
+function bestIn(t){return data.trips[t].reduce((p,d)=>s[d-1]>s[p-1]?d:p)}
+$('londonDay').onclick=()=>showDay(bestIn('London'));
+$('usDay').onclick=()=>showDay(bestIn('US exchange'));
+$('peak').onclick();
 $('stats').innerHTML=[[sum(valid),'Recorded steps'],[valid.length,'Days analyzed'],[avg(valid),'Steps per day'],[Math.max(...valid),'Most in a day']].map(([v,t])=>'<div><span class="num">'+fmt(v)+'</span><small>'+t+'</small></div>').join('');
 function bars(id,values,names,max){
  $(id).innerHTML=values.map((v,i)=>'<div>'+fmt(v)+'<i style="height:'+Math.max(3,v/max*155)+'px"></i>'+names[i]+'</div>').join('')
@@ -113,6 +233,7 @@ function reset(){
 }
 function next(){
  shown=false;let d=start+rounds[index],a=s.slice(d-8,d-1);
+ $('progress').innerHTML=Array.from({length:5},(_,j)=>'<i class="'+(j<=index?'on':'')+'"></i>').join('');
  $('round').textContent='Round '+(index+1)+' / 5';bars('history',a,a.map((_,i)=>days[dow(d+i-7)]),Math.max(...a)*1.1);
  $('clue').textContent='Week average · '+fmt(avg(a))+' steps';$('question').textContent='How many steps did I take on '+days[dow(d)]+'?';
  $('guess').disabled=false;$('guess').value=7500;$('guess').oninput();$('answer').textContent='';$('submit').textContent='Reveal result'
