@@ -2,6 +2,8 @@
 
 **DSA210 · Sabancı University · Personal data analysis**
 
+**[Download the interactive project](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/index.html)** · Open the saved HTML file in your browser to explore the trips and play five rounds against linear regression. All charts and data are embedded. The main findings are also available below.
+
 Do I walk more on weekdays or weekends? Across 118 complete weeks, I averaged **7,393 steps on weekdays and 6,790 on weekends**. The gap was about 603 steps per day. How often did the average describe an actual week?
 
 ![Mean daily steps by weekday and the weekday minus weekend difference for each complete week](figures/weekly.png)
