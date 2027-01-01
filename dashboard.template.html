@@ -17,8 +17,9 @@
 const data=__DATA__, $=id=>document.getElementById(id), s=data.steps, fmt=x=>Math.round(x).toLocaleString('en-US'),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const cards=a=>a.map(([x,t])=>'<div><b>'+fmt(x)+'</b>'+t+'</div>').join('');
 const smooth=s.map((v,i)=>{let a=s.slice(Math.max(0,i-6),i+1);return a.length===7&&!a.includes(null)?avg(a):null});
+if(data.v2){data.forecasts['V2 · Ridge']=data.v2;data.forecasts['V2 without trip']=data.noTrip;}
 for(let name of Object.keys(data.forecasts))$('model').add(new Option(name,name));
-$('model').value='Linear regression';
+$('model').value=data.v2?'V2 · Ridge':'Linear regression';
 function plot(id,start,values,second,color,selector,output){
  const c=$(id),w=c.clientWidth,h=225,g=c.getContext('2d'),n=values.length;
  c.width=w*2;c.height=h*2;g.scale(2,2);

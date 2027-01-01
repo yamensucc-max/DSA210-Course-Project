@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Step Tells a Story · Yaman Kanjo</title>
+<style>
+:root{--ink:#102f2c;--paper:#f7f5ec;--dim:#526762;--accent:#ff814d;--rust:#b64313;--line:#cfd6cc;--green:#16745c;--mint:#c7f4b0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}html{scroll-behavior:smooth}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;cursor:pointer;accent-color:var(--green)}button,select{border:1px solid var(--line);border-radius:40px;background:transparent;color:inherit;padding:10px 18px}button:hover,select:hover{border-color:currentColor}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e76830;outline-offset:4px}.wrap{width:min(1160px,89%);margin:auto}.dark{background:#0b302b;color:var(--paper)}nav,nav div,.row,.key,.top,.tabs{display:flex;align-items:center;gap:22px;flex-wrap:wrap}nav,.row,.top{justify-content:space-between}nav{padding:22px 0;border-bottom:1px solid #ffffff38;font-size:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.mark{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:.02em}.mark i{display:block;width:29px;height:23px;transform:skew(-20deg);background:linear-gradient(90deg,var(--accent) 23%,transparent 23% 38%,var(--accent) 38% 61%,transparent 61% 76%,var(--accent) 76%)}
+.hero,.split{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:5%}.hero{padding:74px 0 65px;grid-template-columns:1fr 1.12fr;gap:2%}
+h1,h2,h3,.num,output{font:normal 3.6rem/1 Georgia,serif;letter-spacing:-.045em;margin:0}h1{font-size:clamp(66px,7.6vw,107px);line-height:.96;margin:28px 0}em{color:var(--accent);font-weight:normal}h2{font-size:clamp(44px,5vw,73px);max-width:930px}h3{font-size:32px;letter-spacing:-.035em}.small,small{font:12px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;font-weight:bold}.eyebrow{color:var(--rust);margin-bottom:20px}.dark .eyebrow{color:var(--mint)}p{max-width:640px;color:var(--dim);margin:17px 0}.dark p{color:#c5d9cf}.lead{font-size:19px;max-width:480px}.go{display:inline-flex;align-items:center;justify-content:center;gap:23px;background:var(--accent);color:#102f2c;font-weight:700;border:0;border-radius:50px;padding:15px 22px;text-decoration:none;margin-top:12px}.go:hover{background:#ffac75}.hero svg{display:block;width:100%}.hero figure{margin:0;min-width:0}.caption{font-size:13px;color:var(--dim);line-height:1.5}.dark .caption{color:#bfd5cb}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff38;padding:30px 0 42px}.stats div{display:grid;gap:7px}.num{font-size:clamp(33px,4vw,55px);font-variant-numeric:lining-nums}.stats small{color:#b4cdc4}
+section{padding:84px 0;border-bottom:1px solid var(--line)}.tabs{gap:6px;margin:30px 0 22px}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.panel{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);min-width:0}.period{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}.period .num{font-size:64px;display:block;margin:10px 0}.chart{width:100%;display:block;overflow:visible}.fine{font-size:14px}.scale{height:11px;background:#e8ece5;border-radius:4px;overflow:hidden;margin:6px 0 16px}.scale i{display:block;height:100%;background:var(--green);border-radius:4px}.details{border-top:1px solid var(--line);padding-top:15px;margin-top:24px}summary{cursor:pointer;font-weight:bold}summary:hover{color:var(--rust)}.note{padding:18px 22px;border-left:3px solid var(--accent);background:#e8eee3;margin:24px 0 0}.split{margin-top:32px}.split>*{min-width:0}.key{font-size:13px;gap:15px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:6px}.orange{background:var(--accent)}.blue{background:#879caa}.weekly{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:12px;align-items:end;margin:30px 0 15px}.weekly i{display:block;margin:6px auto;background:var(--green);border-radius:4px 4px 0 0;width:85%}.weekly>div:nth-child(n+6) i{background:#e56c33}#scatter{margin:14px 0}.story{padding:25px 0}.story strong{color:var(--rust)}.dark section{border:none}.dark .panel{background:#143e37;border-color:#426259}.dark input{accent-color:var(--accent)}.dark .weekly i{background:#91cdb2}.dark .weekly div:last-child i{background:#91cdb2}.dark .weekly{font-size:12px}.dark .small{color:var(--mint)}input[type=range]{width:100%;display:block;margin:18px 0}.dark output{color:var(--accent);font-size:38px}.dark .go{margin-top:0}.guessrow{min-height:60px}#answer{color:white;margin:12px 0 0}#answer:empty{margin:0}.game{align-items:start}.game h2{margin:0 0 26px}.game .row{gap:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);text-align:right;padding:12px 4px}th:first-child,td:first-child{text-align:left}tbody tr:first-child{color:var(--green);font-weight:bold}select{background:#fffefa;padding-right:12px;font-size:14px;max-width:100%}.metrics{margin:25px 0 15px}.explore{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.explore b{font-size:20px}footer{padding:48px 0}.muted{color:#60746d}#scores{padding:16px 0;color:var(--mint)}.tag{border-bottom:1px solid #74948c;padding:8px 0}.links{display:flex;gap:18px;flex-wrap:wrap}.top{gap:10px}.hide{display:none}
+@media(max-width:850px){.hero,.split,.period{grid-template-columns:1fr;gap:24px}.hero{padding:42px 0}.hero figure{max-width:590px;margin:auto;width:100%}.hero h1{font-size:clamp(58px,12vw,90px)}.stats{grid-template-columns:1fr 1fr;gap:28px}section{padding:55px 0}.lead{font-size:17px}nav div{gap:16px}.tabs button{font-size:14px;padding:9px 13px}.weekly{gap:3px;font-size:11px}.row{gap:12px}.wrap{width:90%}.panel{padding:17px}.dark .weekly{font-size:11px}.caption{font-size:12px}h3{font-size:28px}.game{margin:0}.hero .go{margin-bottom:8px}}
+@media(max-width:520px){nav{gap:14px;padding:18px 0}nav div{width:100%;justify-content:space-between;font-size:13px}.small,small{font-size:11px}.weekly,.dark .weekly{font-size:10px}.stats{padding-bottom:28px}table{font-size:13px}.period .num{font-size:54px}.tabs{gap:4px}.tabs button{padding:9px 10px}.guessrow .go{padding:11px 14px}.dark output{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.duel{margin:32px 0 0}.duel .num{display:block;margin:.25em 0}.duelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modelcard{padding:22px;border-radius:14px;background:#edf0ec}.modelcard:last-child{background:#dcefdc}.duel .tabs{margin:22px 0}.duel .tabs button{font-size:14px}.duel .small{letter-spacing:.025em}.duel h3{line-height:1.13}.duel svg{margin:10px 0}.duel .note{margin-bottom:18px}.duel .key{margin:18px 0 5px}.modelcard .fine{display:block}#resultV2{font-size:19px;font-weight:bold}.duel .caption{margin-bottom:15px}@media(max-width:530px){.modelcard{padding:13px}.duelgrid{gap:8px}.modelcard .fine{font-size:12px}.modelcard .num{font-size:34px}.duel .tabs button{padding:7px 10px;font-size:13px}}</style></head>
+<body id="home"><header class="dark"><div class="wrap"><nav><a class="mark" href="#home"><i></i>Yaman Kanjo</a><div><a href="#trips">Travel</a><a href="#patterns">Patterns</a><a href="#play">Play</a><a href="#models">V1 vs V2</a><a href="#methods">Methods</a></div></nav>
+<div class="hero"><div><div class="small eyebrow">DSA210 &nbsp; / &nbsp; Sabancı University</div><h1>Every step<br>tells <em>a story.</em></h1><p class="lead">I averaged 14,030 steps a day in London, 9,520 during my US exchange and 7,381 on other days in 2026. What changed when I travelled?</p><a class="go" href="#trips">Explore the data <span>↓</span></a></div>
+<figure><svg id="ridge" viewBox="0 0 590 430" role="img" aria-label="Thirty rows of daily step counts. Taller peaks mean more steps."></svg><figcaption class="caption">Each row traces 28 days, from 2024 at the top to 2026 at the bottom. Highlighted rows overlap my US exchange (light green) and London visit (orange).</figcaption></figure></div>
+<div class="stats" id="stats"></div></div></header>
+<main>
+<section class="wrap" id="trips"><div class="small eyebrow">01 &nbsp; / &nbsp; Travel</div><h2>My weekend routine flipped in the US.</h2><p class="lead">I usually walked more on weekdays. During my exchange I averaged 1,076 extra steps a day on weekends. Select a period to see how the week changed.</p>
+<div class="tabs" id="choose" aria-label="Travel periods"></div>
+<div class="panel period"><div><div class="small" id="periodName"></div><div id="weekbars" class="weekly"></div><div class="key"><span><i class="dot"></i>Weekday</span><span><i class="dot orange"></i>Weekend</span></div></div>
+<div aria-live="polite"><small>Daily mean · steps</small><span class="num" id="mean"></span><div id="gap"></div><p id="goals"></p><div class="scale"><i id="goalBar"></i></div><span class="caption" id="median"></span></div></div>
+<div class="note" id="context"></div>
+<details class="details"><summary>How did I account for the phone switch?</summary><p>For the first 66 US days I compared Samsung counts with the same weekdays 52 weeks earlier. I averaged 8,720 versus 6,061. For London I compared each day with the average of its matching weekdays four weeks earlier and later, all on my iPhone. London averaged 14,030 versus 6,708.</p><p>These comparisons reduce differences in device and weekday mix. Travel plans and my class schedule also changed. I can describe those trips, but a country alone cannot explain the difference.</p></details>
+</section>
+<section class="wrap" id="patterns"><div class="small eyebrow">02 &nbsp; / &nbsp; Patterns</div><h2>What counts as an active day?</h2>
+<div class="split"><div class="story"><h3>6,542 steps in London</h3><p>That was my quietest day there. Yet I had averaged <strong>11,874 steps</strong> over the previous seven days. Could a quiet Sunday still be part of an active stretch?</p><p>I let K-Means group 824 days using just those two numbers. It placed all 27 London days in the higher activity group, including that Sunday. The algorithm never saw my location.</p><div class="small">Share in the higher activity group</div><div id="shares"></div></div>
+<div class="panel"><div class="key"><span><i class="dot blue"></i>Lower activity</span><span><i class="dot"></i>Higher activity</span></div><svg class="chart" id="scatter" viewBox="0 0 460 345" role="img" aria-label="Daily steps versus previous week average, colored by cluster"></svg><div class="caption">Tap a dot or move the slider to inspect a day. Orange marks the selected day.</div><input type="range" id="point" min="0" aria-label="Explore clustered days"><div id="picked" class="fine"></div></div></div>
+<details class="details"><summary>Why two clusters?</summary><p>I standardized both features and tried two through six groups. The mean silhouette scores were 0.450, 0.362, 0.362, 0.348 and 0.354. Two groups gave the clearest separation. These are relative descriptions of my own history. Fourteen recorded days lacked a full preceding week.</p></details>
+</section>
+<div class="dark"><section id="play" class="wrap"><div class="split game"><div><div class="small eyebrow">03 &nbsp; / &nbsp; Five rounds</div><h2>Can you beat <em>the model?</em></h2><p class="lead">Here are seven real days from my record. Guess the next day's total before I reveal both forecasts.</p><p>You, V1 and V2 get the same five target days. V2 also uses my planned travel and longer history. The smaller average absolute error wins.</p><div id="scores" aria-live="polite"></div></div>
+<div class="panel"><div class="row"><small id="round"></small><span class="caption">Previous 7 days</span></div><div class="weekly" id="history"></div><div class="caption" id="clue"></div>
+<div class="tag" id="question"></div><input type="range" min="0" max="25000" step="50" id="guess" value="7500" aria-label="Predicted steps">
+<div class="row guessrow"><output id="count" for="guess"></output><button class="go" id="submit">Reveal result</button></div><p id="answer" aria-live="polite"></p></div></div></section></div>
+<section class="wrap" id="models"><div class="small eyebrow">04 &nbsp; / &nbsp; Forecasts</div><h2>Did a richer model help?</h2>
+<p class="lead">I gave V2 more history and a calendar. It cut the average miss by 58 steps, but V1 still came closer on 86 of 168 days.</p>
+<div class="panel duel">
+<div class="small eyebrow">Head to head &nbsp; / &nbsp; Average absolute error</div>
+<h3 id="resultV2" aria-live="polite"></h3>
+<div class="tabs" id="duelTabs" aria-label="Compare model versions"><button>All days</button><button>10,000+</button><button>Below 10,000</button><button>London</button><button>No travel input</button></div>
+<div class="duelgrid" id="duelStats"></div>
+<div class="key"><span><i class="dot"></i>V2 closer</span><span><i class="dot orange"></i>V1 closer</span></div>
+<svg id="diff" class="chart" role="img" aria-label="Daily reduction in absolute error from V1 to V2"></svg>
+<div class="caption">Each bar is one test day in time order. Taller bars mean a bigger difference in absolute error. The zero line marks equal errors.</div>
+<div id="duelText" class="note"></div>
+<details class="details"><summary>How did I choose V2?</summary>
+<p>V1 used yesterday, last week’s matching day, a seven-day mean and a weekend indicator. V2 adds longer averages, recent variability, the weekly median, individual weekdays, yearly seasonality and a planned trip flag. It assumes I knew the itinerary the previous evening.</p>
+<p>Within the first 656 eligible days, I trained on 376 days and validated on the next 70, then expanded training by 70 days three times. Ridge had the lowest mean validation error among four candidates. Scaling was fitted separately inside each training window.</p>
+<table><thead><tr><th>Candidate</th><th>Validation MAE</th></tr></thead><tbody id="cv"></tbody></table>
+<p>The last 168 days were already used to assess V1. This comparison is exploratory. A paired seven-day block bootstrap gave a 95% interval from −69 to +164 steps for the average improvement. It includes zero.</p></details>
+</div>
+<h3 style="margin-top:42px">Where did the models struggle?</h3>
+<p>V1 missed many high-activity days. On 44 of the 60 test days when I reached 10,000 steps, it predicted fewer than 10,000. Use the separate scoring filter below to rank all six methods.</p>
+<div class="panel metrics"><div class="top"><h3>168 days of forecasts</h3><select id="method" aria-label="Forecast method"></select></div><div class="key"><span><i class="dot"></i>Recorded</span><span><i class="dot orange"></i>Predicted</span></div>
+<svg id="lines" class="chart" role="img" aria-label="Recorded and predicted step counts"></svg><input type="range" min="0" max="167" value="61" id="cursor" aria-label="Inspect forecast day"><div id="reading" class="explore"></div></div>
+<div class="split"><div><h3>How big was the miss?</h3><p>MAE gives the average size of an error in steps. RMSE gives larger misses more weight. Lower is better for both.</p><select id="subset" aria-label="Score models by recorded count"><option>All test days</option><option>At least 10,000 steps</option><option>Below 10,000 steps</option></select><p class="fine" id="winner"></p></div><table><thead><tr><th>Method</th><th>MAE</th><th>RMSE</th></tr></thead><tbody id="table"></tbody></table></div>
+</section>
+<section id="methods" class="wrap"><div class="small eyebrow">05 &nbsp; / &nbsp; Methods</div><h2>What the record can tell us</h2><div class="split"><div><h3>Only 66 of 118 weeks</h3><p>Across complete weeks, my weekday average was 7,393 steps and my weekend average was 6,790. Weekdays won only 56% of those weeks. A few large differences can pull up the mean.</p><p>I resampled four-week blocks 10,000 times. The 95% interval for the mean weekday advantage ran from −54 to +1,407 steps. It includes zero, so I would be cautious about treating the 603-step difference as a stable habit.</p></div>
+<div><details class="details" open><summary>Where did the data come from?</summary><p>Samsung Health and Apple Health recorded 842 calendar days. I chose one source per day and excluded the first and last days plus two phone transition days. The remaining 838 days include 178 days with at least 10,000 steps. I never filled excluded days with zero.</p></details>
+<details class="details"><summary>How did I compare trips?</summary><p>I excluded four international travel days in addition to the original exclusions. Other 2026 days may include unreported trips. Apple timestamps use UTC+3, which can shift steps across midnight abroad. Phone counts miss walks when I leave the device behind.</p></details>
+<details class="details"><summary>How were the models trained?</summary><p>I trained on 656 earlier days and held out the final 168 eligible days. Inputs were the previous day's count, the count a week earlier, the previous seven days' mean and the target weekend flag. Each prediction used only information available beforehand. I added the random forest after seeing the original comparison.</p><p>The score filters use actual outcomes after prediction. They cannot tell me which method to choose in advance.</p></details></div></div></section></main>
+<footer class="wrap row"><div><strong>Yaman Kanjo</strong><div class="caption">DSA210 · Sabancı University</div></div><div class="links"><a href="https://github.com/yamensucc-max/DSA210-Course-Project">Code &amp; data ↗</a><a href="#home">Back to top ↑</a></div></footer>
+<script>
+const data=__V2__;
+const $=id=>document.getElementById(id),fmt=v=>Math.round(v).toLocaleString('en-US'),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],s=data.steps,valid=s.filter(x=>x!==null),dow=d=>(d-1)%7,weekend=d=>dow(d)>4,fore=data.forecasts,start=data.start,real=s.slice(start-1,start+167);
+function line(x,y,u,v,c='#d8dfda'){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'"/>'}
+function label(x,y,t,anchor='start'){return '<text x="'+x+'" y="'+y+'" font-size="13" fill="#50625e" text-anchor="'+anchor+'">'+t+'</text>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function drawRidge(){
+ let html='';
+ for(let i=0;i<30;i++){
+ let y=90+i*11.1,x=14+i*2,pts=s.slice(1+i*28,29+i*28).map((v,j)=>[x+18.3*j,v===null?null:y-v/252]);
+ let color=i===25?'#ff814d':i===19?'#d1f6ac':'#84ccad',a=pts.map(([u,v],j)=>v===null?'':((!j||pts[j-1][1]===null)?'M':'L')+u+' '+v).join(' ');
+ html+=pts.some(p=>p[1]===null)?'<path d="'+a+'" fill="none" stroke="'+color+'" stroke-width="1.55"/>':'<path d="'+a+' L'+(x+494.1)+' '+y+' L'+x+' '+y+' Z" fill="'+(i===25?'#da612f':i===19?'#52795b':'#0b302b')+'"/><path d="'+a+'" stroke="'+color+'" fill="none" stroke-width="1.55" stroke-linejoin="round"/>';
+ }
+ $('ridge').innerHTML=html
+}
+drawRidge();
+$('stats').innerHTML=[[sum(valid),'Recorded steps'],[valid.length,'Days analyzed'],[avg(valid),'Steps per day'],[Math.max(...valid),'Most in a day']].map(([v,t])=>'<div><span class="num">'+fmt(v)+'</span><small>'+t+'</small></div>').join('');
+function bars(id,values,names,max){
+ $(id).innerHTML=values.map((v,i)=>'<div>'+fmt(v)+'<i style="height:'+Math.max(3,v/max*155)+'px"></i>'+names[i]+'</div>').join('')
+}
+const names=['US exchange','London','Other 2026 days'];
+const notes=['In the US I walked 29% more per day than on other 2026 days outside the two trips. This period includes the change from Samsung to iPhone.','I crossed 10,000 steps on 22 of 27 days in London. My median was just over 14,000, so the high average was typical of this visit.','These are all other eligible 2026 days outside the two reported trips. I excluded the four travel days.'];
+$('choose').innerHTML=names.map(n=>'<button>'+n+'</button>').join('');
+function trip(i){
+ let t=names[i],d=data.trips[t],v=d.map(j=>s[j-1]).sort((a,b)=>a-b),daily=days.map((_,k)=>avg(d.filter(j=>dow(j)===k).map(j=>s[j-1]))),n=v.filter(x=>x>=10000).length;
+ [...$('choose').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('periodName').textContent=t+' · Average steps by weekday';bars('weekbars',daily,days,18000);
+ let diff=avg(d.filter(weekend).map(j=>s[j-1]))-avg(d.filter(j=>!weekend(j)).map(j=>s[j-1]));
+ $('mean').textContent=fmt(avg(v));$('gap').textContent=(diff>0?'Weekends':'Weekdays')+' averaged '+fmt(Math.abs(diff))+' more steps per day.';
+ $('goals').textContent=n+' of '+v.length+' days reached 10,000 steps';$('goalBar').style.width=n/v.length*100+'%';$('median').textContent='Median · '+((v[Math.floor(v.length/2)]+v[Math.floor((v.length-1)/2)])/2).toLocaleString('en-US')+' steps';$('context').textContent=notes[i]
+}
+[...$('choose').children].forEach((b,i)=>b.onclick=()=>trip(i));trip(0);
+$('shares').innerHTML=names.map(n=>{let a=data.trips[n].map(d=>data.profiles[d-1]).filter(Boolean),p=a.filter(x=>x===2).length;return '<div class="row fine">'+n+'<b>'+p+'/'+a.length+' · '+(100*p/a.length).toFixed(1)+'%</b></div><div class="scale"><i style="width:'+100*p/a.length+'%"></i></div>'}).join('');
+const points=data.profiles.flatMap((g,i)=>g?[[i+1,avg(s.slice(i-7,i)),s[i],g]]:[]);
+let base='',px=v=>50+v/20000*390,py=v=>298-v/25000*280;
+for(let j=0;j<=20;j+=5){base+=line(50,py(j*1000),440,py(j*1000))+label(39,py(j*1000)+4,j+'k','end')+label(px(j*1000),318,j+'k','middle')}
+base+=label(50,15,'Steps today')+label(245,342,'Prior seven-day mean','middle');
+points.forEach(([d,x,y,g])=>base+=dot(px(x),py(y),2.65,g===1?'#8397b199':'#16745caa'));
+$('point').max=points.length-1;$('point').value=points.findIndex(x=>x[0]===735);
+function pick(){
+ let [d,x,y,g]=points[+$('point').value];$('scatter').innerHTML=base+dot(px(x),py(y),9,'white')+dot(px(x),py(y),6,'#e65a22');
+ $('picked').textContent='Day '+d+' · '+fmt(y)+' steps · Prior mean '+fmt(x)+' · '+(g===1?'Lower':'Higher')+' activity'
+}
+$('point').oninput=pick;pick();
+$('scatter').onclick=e=>{let box=$('scatter').getBoundingClientRect(),x=(e.clientX-box.left)*460/box.width,y=(e.clientY-box.top)*345/box.height,best=Infinity;points.forEach((p,i)=>{let r=Math.hypot(px(p[1])-x,py(p[2])-y);if(r<best){best=r;$('point').value=i}});pick()};
+let rounds,index,err,bot,bot2,shown;
+function reset(){
+ rounds=Array.from(real.keys());for(let i=rounds.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[rounds[i],rounds[j]]=[rounds[j],rounds[i]]}
+ index=0;err=bot=bot2=0;$('scores').textContent='';next()
+}
+function next(){
+ shown=false;let d=start+rounds[index],a=s.slice(d-8,d-1);
+ $('round').textContent='Round '+(index+1)+' / 5';bars('history',a,a.map((_,i)=>days[dow(d+i-7)]),Math.max(...a)*1.1);
+ $('clue').textContent='Week average · '+fmt(avg(a))+' steps';$('question').textContent='How many steps did I take on '+days[dow(d)]+'?';
+ $('guess').disabled=false;$('guess').value=7500;$('guess').oninput();$('answer').textContent='';$('submit').textContent='Reveal result'
+}
+$('guess').oninput=()=>$('count').textContent=fmt(+$('guess').value);
+$('submit').onclick=()=>{
+ if(shown){if(++index===5)reset();else next();return}
+ shown=true;$('guess').disabled=true;
+ let j=rounds[index],a=real[j],m=fore['V1 · Linear regression'][j],e=Math.abs(a-Number($('guess').value)),b=Math.abs(a-m);
+ err+=e;bot+=b;bot2+=Math.abs(a-data.v2[j]);
+ $('answer').textContent='Actual '+fmt(a)+' · V1 predicted '+fmt(m)+' · V2 predicted '+fmt(data.v2[j])+'. Your miss was '+fmt(e)+' steps.';
+ let rank=[['You',err],['V1',bot],['V2',bot2]].sort((a,b)=>a[1]-b[1]);
+ $('scores').textContent=(index===4?'Winner · '+rank.filter(x=>x[1]===rank[0][1]).map(x=>x[0]).join(' & ')+' — ':'')+'Average error · You '+fmt(err/(index+1))+' / V1 '+fmt(bot/(index+1))+' / V2 '+fmt(bot2/(index+1));
+ $('submit').textContent=index===4?'Play again':'Next day'
+};reset();
+fore['V2 · Ridge']=data.v2;
+fore['V1 · Linear regression']=fore['Linear regression'];
+delete fore['Linear regression'];
+for(let m in fore)$('method').add(new Option(m,m));$('method').value='V2 · Ridge';
+function chart(){
+ let j=+$('cursor').value,a=fore[$('method').value],w=Math.max(325,$('lines').clientWidth),h=255,x=i=>40+(w-53)*i/167,y=v=>222-v/25000*207,html='';
+ $('lines').setAttribute('viewBox','0 0 '+w+' '+h);
+ for(let i=0;i<=20;i+=5)html+=line(40,y(i*1000),w-13,y(i*1000))+label(32,y(i*1000)+4,i+'k','end');
+ for(let i of [0,55,111,167])html+=label(x(i),245,start+i,'middle');
+ [real,a].forEach((v,k)=>html+='<polyline points="'+v.map((m,i)=>x(i)+','+y(m)).join(' ')+'" fill="none" stroke="'+(k?'#e76b30':'#16745c')+'" stroke-width="'+(k?2:1.3)+'"/>');
+ $('lines').innerHTML=html+line(x(j),10,x(j),222,'#53665e')+dot(x(j),y(real[j]),5,'#16745c')+dot(x(j),y(a[j]),5,'#e76b30');
+ $('reading').textContent='Day '+(start+j)+' · Recorded '+fmt(real[j])+' · Forecast '+fmt(a[j])+' · Missed by '+fmt(Math.abs(real[j]-a[j]));
+}
+$('lines').onclick=e=>{let w=$('lines').getBoundingClientRect();$('cursor').value=Math.round(((e.clientX-w.left)/w.width*Math.max(325,w.width)-40)*167/(Math.max(325,w.width)-53));chart()};
+$('method').onchange=$('cursor').oninput=window.onresize=chart;chart();
+function score(){
+ let k=$('subset').selectedIndex,rows=Object.entries(fore).map(([m,v])=>{let a=real.map((r,i)=>Math.abs(r-v[i])).filter((_,i)=>!k||(real[i]>=10000)===(k===1));return [m,avg(a),Math.sqrt(avg(a.map(x=>x*x))),a.length]}).sort((a,b)=>a[1]-b[1]);
+ $('table').innerHTML=rows.map(([m,a,b])=>'<tr><td>'+m+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>').join('');
+ $('winner').textContent=rows[0][0]+' had the lowest MAE across these '+rows[0][3]+' days. The chart above always shows all 168 days.'
+}
+$('subset').onchange=score;score()
+let active=0;
+function duel(k){
+ active=k;
+ const ids=real.map((_,i)=>i).filter(i=>k===1?real[i]>=10000:k===2?real[i]<10000:k===3?data.trips.London.includes(i+start):true);
+ const y=ids.map(i=>real[i]),center=avg(y),sst=sum(y.map(v=>(v-center)**2));
+ const errors=[fore['V1 · Linear regression'],k===4?data.noTrip:data.v2].map(p=>ids.map(i=>Math.abs(real[i]-p[i])));
+ const delta=errors[0].map((v,i)=>v-errors[1][i]),change=avg(delta),wins=delta.filter(v=>v>0).length;
+ [...$('duelTabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ $('duelStats').innerHTML=errors.map((a,i)=>'<div class="modelcard"><span class="small">'+(i?'V2 · Ridge':'V1 · Linear')+'</span><span class="num">'+fmt(avg(a))+'</span><span class="fine">steps off per day</span><span class="fine">RMSE '+fmt(Math.sqrt(avg(a.map(v=>v*v))))+' · R² '+(1-sum(a.map(v=>v*v))/sst).toFixed(3)+'</span></div>').join('');
+ $('resultV2').textContent='V2 missed by '+fmt(Math.abs(change))+(change>0?' fewer':' more')+' steps per day on average ('+ids.length+' days).';
+ const w=Math.max(285,$('diff').clientWidth),h=164,u=w/ids.length,scale=68/Math.max(...delta.map(Math.abs));
+ $('diff').setAttribute('viewBox','0 0 '+w+' '+h);
+ $('diff').innerHTML=line(0,80,w,80,'#9caba5')+delta.map((d,i)=>'<rect x="'+(i*u+.1*u)+'" y="'+(80-Math.max(0,d*scale))+'" height="'+Math.abs(d*scale)+'" width="'+(.8*u)+'" fill="'+(d>0?'#16745c':'#ec7940')+'"><title>Day '+(ids[i]+start)+' · '+(d>0?'V2':'V1')+' closer by '+fmt(Math.abs(d))+'</title></rect>').join('');
+ $('duelText').textContent='V2 was closer on '+wins+' of '+ids.length+' days. '+['The 1.7% reduction is small. The uncertainty interval includes zero, so the advantage may not persist.','On busy days, the seven-day mean beat both models. This group was defined after seeing actual counts.','Quieter days account for the overall improvement. Actual step totals were only used for this breakdown.','Only one London visit appears in this test. This is a comparison of 27 days from that trip.','Here I refit Ridge without the planned trip indicator. On these same days its advantage disappeared.'][k]
+}
+[...$('duelTabs').children].forEach((b,k)=>b.onclick=()=>duel(k));
+$('cv').innerHTML=Object.entries(data.comparison.folds).filter(([n])=>n!=='V1').sort((a,b)=>avg(a[1])-avg(b[1])).map(([n,a])=>'<tr><td>'+n+'</td><td>'+fmt(avg(a))+'</td></tr>').join('');
+duel(0);window.onresize=()=>{chart();duel(active)};
+</script></body></html>

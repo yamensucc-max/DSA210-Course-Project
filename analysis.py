@@ -100,6 +100,7 @@ draw_profiles(profiles,scores_k,groups,root)
 profiles.to_csv(root/'data'/'profiles.csv',float_format='%.2f')
 payload = dict(profiles=json.loads(profiles.group.reindex(s.index).to_json(orient='values')),trips={name: [int(day) for day in days.index] for name,days in groups.items()}, steps=json.loads(s.to_json(orient='values')), start=int(test.index[0]),
                forecasts={k:np.asarray(v).round(4).tolist() for k,v in predictions.items()})
-template = root/'dashboard.template.html'
-if template.exists():
-    (root/'dashboard.html').write_text(template.read_text(encoding='utf8').replace('__DATA__',json.dumps(payload)),encoding='utf8')
+from model_v2 import run as compare_versions
+from threadpoolctl import threadpool_limits
+with threadpool_limits(limits=1):
+    compare_versions(payload)

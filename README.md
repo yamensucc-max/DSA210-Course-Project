@@ -2,7 +2,7 @@
 
 **DSA210 · Sabancı University · Personal data analysis**
 
-**[Download the interactive project](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/index.html)** · Open the saved HTML file in your browser to explore the trips and play five rounds against linear regression. All charts and data are embedded. The main findings are also available below.
+**[Download the interactive project](https://github.com/yamensucc-max/DSA210-Course-Project/raw/refs/heads/main/index.html)** · Open the saved HTML file in your browser to explore the trips and play five rounds against both V1 and V2. All charts and data are embedded. The main findings are also available below.
 
 Do I walk more on weekdays or weekends? Across 118 complete weeks, I averaged **7,393 steps on weekdays and 6,790 on weekends**. The gap was about 603 steps per day. How often did the average describe an actual week?
 
@@ -60,7 +60,37 @@ In **66 of 118 weeks** (56%), I walked more per day on weekdays. Monday had the 
 
 I compared the five weekday counts with the two weekend counts within each Monday–Sunday week, using means so the two groups have equal weight. My null hypothesis was that the mean weekly difference is zero. Adjacent weeks can share a routine, so I resampled blocks of consecutive complete weeks 10,000 times. With four-week blocks, the approximate 95% percentile interval was **−54 to +1,407 steps per day**. It includes zero. Two-week blocks gave −78 to +1,284 and eight-week blocks gave +5 to +1,463. The conclusion depends on block length, so I would be cautious about calling this a stable weekday advantage.
 
-## Can I predict tomorrow's steps?
+## Does V2 improve on V1?
+
+**V2 reduced mean absolute error by 58 steps (1.7%) on the same 168 days.** It was closer on 82 days. V1 won more often, but V2 saved more steps on average. The paired 95% bootstrap interval for the reduction was −69 to +164 steps (10,000 resamples of consecutive seven-day blocks). The result is compatible with no improvement. These days were previously examined for V1, so this is an exploratory comparison.
+
+| Method | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| V1 · Linear regression | 3,465 | 4,314 | 0.131 |
+| V2 · Ridge with planned travel | 3,407 | 4,274 | 0.147 |
+| V2 · Ridge refitted without travel | 3,525 | 4,425 | 0.086 |
+
+I treated my recorded itinerary as known the evening before each forecast. The travel flag marks full days in the US or London. Removing it reverses the advantage. Only one London trip appears in the test period. A new trip could play out differently.
+
+| Actual day type | Days | V1 MAE | V2 MAE |
+|---|---:|---:|---:|
+| Below 10,000 | 108 | 2,450 | 2,325 |
+| At least 10,000 | 60 | 5,292 | 5,355 |
+| London (overlaps the rows above) | 27 | 4,903 | 4,713 |
+
+V2 adds a weekly median and standard deviation, trailing 14- and 30-day averages (at least seven observations), weekday indicators, a yearly sine/cosine pair and the trip flag. I used only prior step counts. I chose among four candidates on the first 656 eligible days. Training started at 376 days and expanded by 70 after each of four consecutive 70-day validation windows. Each pipeline fit any scaling on training rows only.
+
+| Model | Average validation MAE |
+|---|---:|
+| Ridge (alpha 50) | 3,093 |
+| KNN (25 neighbors) | 3,156 |
+| V1 reference | 3,188 |
+| Random forest | 3,403 |
+| Gradient boosting | 3,582 |
+
+I refit Ridge on all 656 earlier days and compared it with the unchanged V1. [Comparison code](model_v2.py) · [Daily forecasts](data/forecasts.csv) · [Fold scores and metrics](data/comparison.json)
+
+## Original V1 experiment
 
 I used yesterday's total, the count seven days earlier, the previous seven days' mean and the target day's weekend indicator. The model trained once on 656 eligible days. I reserved the last 168 for testing in chronological order. Each forecast used the actual history available before that day. Rows with missing inputs were skipped.
 
@@ -76,7 +106,7 @@ MAE measures the average absolute miss. RMSE gives larger errors more weight. Li
 
 ![Recorded steps compared with the linear forecast on the test days](figures/forecast.png)
 
-### Where did the best model struggle?
+### Where did V1 struggle?
 
 On the 60 test days with at least 10,000 recorded steps, regression predicted fewer than 10,000 on **44 days**. Its average absolute error reached 5,292 steps on those 60 days, compared with 2,450 on the other 108 days. The rolling mean did better on those active days (4,389 steps of error). I defined these groups using actual outcomes after forecasting, so I could not have used this result to choose a model in advance.
 
@@ -98,4 +128,4 @@ python travel.py
 python analysis.py
 ```
 
-The travel script recreates the trip comparison and figure. The main script prints the summary, uncertainty intervals and forecast errors, then rebuilds the weekly, forecast and clustering figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
+The travel script recreates the trip comparison and figure. The main script prints the summary, uncertainty intervals and forecast errors, then rebuilds the weekly, forecast and clustering figures and both HTML pages from their templates, including the V2 comparison. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
