@@ -93,7 +93,12 @@ ax.grid(axis='y',alpha=.2)
 fig.savefig(root/'figures'/'forecast.png',dpi=150)
 from travel import compare
 groups, _ = compare(s)
-payload = dict(trips={name: [int(day) for day in days.index] for name,days in groups.items()}, steps=json.loads(s.to_json(orient='values')), start=int(test.index[0]),
+from clusters import fit_profiles, draw_profiles
+profiles, scores_k, stability = fit_profiles(s)
+assert len(profiles)==824 and max(scores_k,key=scores_k.get)==2
+draw_profiles(profiles,scores_k,groups,root)
+profiles.to_csv(root/'data'/'profiles.csv',float_format='%.2f')
+payload = dict(profiles=json.loads(profiles.group.reindex(s.index).to_json(orient='values')),trips={name: [int(day) for day in days.index] for name,days in groups.items()}, steps=json.loads(s.to_json(orient='values')), start=int(test.index[0]),
                forecasts={k:np.asarray(v).round(4).tolist() for k,v in predictions.items()})
 template = root/'dashboard.template.html'
 if template.exists():

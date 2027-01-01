@@ -5,7 +5,8 @@
 <section><div class="row"><h2>My daily steps</h2><select id="period" aria-label="Observation period"><option value="0">All days</option><option value="365">Last 365 days</option><option value="90">Last 90 days</option></select></div>
 <div class="row" id="stats"></div><p>Daily totals in blue · Seven-day moving average in green</p><canvas id="walk" aria-label="Daily recorded steps and moving average"></canvas><input type="range" id="day" aria-label="Inspect observation day"><output id="read"></output><p>Move the slider or touch the chart to inspect a day. Four potentially incomplete days are blank. Day numbers follow the original calendar.</p></section>
 <section><div class="row"><h2>My walking routine abroad</h2><select id="trip" aria-label="Compare travel periods"><option>London</option><option>US exchange</option><option>Other 2026 days</option></select></div>
-<div class="row" id="travelStats"></div><div id="bars"></div><p id="contrast"></p><p>Four travel days and incomplete records are excluded. Other 2026 days may include unreported trips. The US period spans a phone change.</p></section>
+<div class="row" id="travelStats"></div><div id="bars"></div><p id="contrast"></p><hr style="border:0;border-top:1px solid #dce4e6"><h2>How often did I fall into the higher activity group?</h2>
+<p>K-Means used today’s steps and the mean of the previous seven days. The trip selection above highlights one period.</p><div id="clusters"></div><p>Across the full record, 229 of 824 eligible days were in the higher group. This can include days below 10,000 steps after a very active week.</p><p>Four travel days and incomplete records are excluded. Other 2026 days may include unreported trips. The US period spans a phone change.</p></section>
 <section><div class="row"><h2>How close was the forecast?</h2><select id="model" aria-label="Forecast method"></select></div>
 <p>Last 168 test days · Recorded steps in blue · <span class="key">Forecast in orange</span></p>
 <canvas id="forecast" aria-label="Recorded steps and forecast"></canvas><input type="range" id="trial" aria-label="Inspect test day"><output id="detail"></output>
@@ -29,10 +30,14 @@ function plot(id,start,values,second,color,selector,output){
  g.beginPath();g.strokeStyle=col;g.lineWidth=l;a.forEach((v,i)=>{if(v!==null){if(i===0||a[i-1]===null)g.moveTo(x(i),y(v));else g.lineTo(x(i),y(v))}});g.stroke()}
  let r=$(selector);r.min=start;r.max=start+n-1;let i=+r.value-start;
  g.strokeStyle='#738590';g.lineWidth=1;g.beginPath();g.moveTo(x(i),8);g.lineTo(x(i),197);g.stroke();
- $(output).textContent='Day '+r.value+' · '+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(+r.value-1)%7]+' · '+(values[i]===null?'Excluded':fmt(values[i])+' steps')+(second[i]===null?'':' · '+(id==='walk'?'7-day mean ':'Forecast ')+fmt(second[i]));
+ $(output).textContent='Day '+r.value+' · '+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(+r.value-1)%7]+' · '+(values[i]===null?'Excluded':fmt(values[i])+' steps')+(second[i]===null?'':' · '+(id==='walk'?'Mean through today ':'Forecast ')+fmt(second[i]))+(id==='walk'&&data.profiles[+r.value-1]?' · Prior 7 days '+fmt(smooth[+r.value-2])+' · '+(data.profiles[+r.value-1]===2?'Higher':'Lower')+' activity':'');
  c.onpointerdown=e=>{r.value=start+Math.round((e.offsetX-42)/(w-53)*(n-1));render()};
 }
 function render(){
+ $('clusters').innerHTML=Object.entries(data.trips).map(([name,idx])=>{
+ const a=idx.map(i=>data.profiles[i-1]).filter(x=>x!=null), n=a.filter(x=>x===2).length, pct=n*100/a.length;
+ return '<div style="margin:12px 0">'+name+' · '+n+' / '+a.length+' ('+pct.toFixed(1)+'%)<div style="background:#edf1f4"><div style="height:14px;width:'+pct+'%;background:'+(name===$('trip').value?'#00776d':'#8397b1')+'"></div></div></div>';
+ }).join('');
  const trip=$('trip').value, days=data.trips[trip], values=days.map(d=>s[d-1]);
  const means=[false,true].map(w=>avg(days.filter(d=>((d-1)%7>=5)===w).map(d=>s[d-1])));
  $('travelStats').innerHTML=cards([[days.length,'Days'],[avg(values),'Daily mean'],[values.filter(x=>x>=10000).length,'10k+ days']]);

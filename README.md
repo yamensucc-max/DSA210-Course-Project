@@ -29,6 +29,29 @@ I used my own travel dates, excluded all four arrival and departure days and kep
 
 These checks reduce differences in device and weekday mix. Travel plans, weather and class schedules could still explain part of the gap. A single trip cannot establish a general effect of a country.
 
+## Can a 6,542-step day be part of an active stretch?
+
+Yes. On day 735 in London I recorded only **6,542 steps**, but the previous seven days averaged **11,874**. K-Means grouped that day with higher activity days. This explains how all 27 days in London could fall in that group even though only 22 reached 10,000 steps.
+
+![Walking patterns by recent mean and current steps, with trip shares](figures/clusters.png)
+
+| Group | Days | Mean steps that day | Mean over the prior week |
+|---|---:|---:|---:|
+| Lower activity | 595 | 5,523 | 6,248 |
+| Higher activity | 229 | 11,616 | 9,692 |
+
+I used two features, today's total and the mean of the seven preceding calendar days. I standardized each feature to give it equal weight. K-Means saw no trip labels. The diamonds show the two cluster centers in steps. I named the groups after fitting them.
+
+| Number of clusters | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|
+| Mean silhouette score | 0.450 | 0.362 | 0.362 | 0.348 | 0.354 |
+
+I selected two groups because their silhouette score was highest. This score compares how close each point is to its own group versus its nearest alternative. Ten additional random seeds gave identical assignments after allowing for label swaps. The groups describe this record. They do not establish two distinct types of behavior or predict future steps.
+
+**Why the sample changes.** Of 838 recorded days, 824 had a complete preceding week. The phone switch removed seven more US days from this comparison, leaving 73 of 106 (68.9%) in the higher group versus 71 of 202 (35.1%) on other 2026 days. Recent history can include time before a trip. Dropping the first seven full days of each trip leaves 68 of 99 US days and 20 of 20 London days in the higher group. Overlapping windows and a single visit limit generalization.
+
+[Daily group assignments](data/profiles.csv) · [Clustering code](clusters.py)
+
 ## How consistent was the difference?
 
 In **66 of 118 weeks** (56%), I walked more per day on weekdays. Monday had the highest average (7,933) and Sunday the lowest (6,743). A few weeks with large differences in either direction help explain why the overall average can be misleading.
@@ -73,4 +96,4 @@ python travel.py
 python analysis.py
 ```
 
-The travel script recreates the trip comparison and figure. The main script prints the summary, uncertainty intervals and forecast errors, then rebuilds both figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
+The travel script recreates the trip comparison and figure. The main script prints the summary, uncertainty intervals and forecast errors, then rebuilds the weekly, forecast and clustering figures and the standalone dashboard from the HTML template. The public CSV is sufficient. The optional scripts document my private preprocessing workflow. I ran `python merge_steps.py raw_data` followed by `python prepare.py daily_steps.csv` with my original health exports stored locally.
